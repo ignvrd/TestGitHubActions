@@ -1,0 +1,22 @@
+name: CI Monorepo
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  app1:
+    runs-on: ubuntu-latest
+    if: contains(join(github.event.commits.*.modified, ','), 'apps/app1')
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: node apps/app1/index.js
+
+  app2:
+    runs-on: ubuntu-latest
+    if: contains(join(github.event.commits.*.modified, ','), 'apps/app2')
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: node apps/app2/index.js
